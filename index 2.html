@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditya & Bhawna</title>
+<meta name="claude:search" content="A wedding countdown that ticks down to midnight on 4 March 2027. A glowing gold ring fills up as the day gets closer, with days, hours, minutes and seconds inside, under a marigold garland on a deep maroon night sky. Each day a new sealed note opens with a tap, and a journey line marks the milestones on the way. Also called a shaadi countdown or a wedding day timer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Midnight mood: one palette in both themes. Sindoor maroon ground, gold, marigold accent. */
+:root{color-scheme:dark;--bg:#3a0a14;--deep:#1e040a;--ink:#fbeee0;--soft:#e9c9c4;--gold:#e8b64c;--gold2:#f6d98a;--mari:#ff9a1f;--leaf:#4f8a3a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#5a1020 0%,var(--bg) 45%,var(--deep) 100%) fixed,var(--deep);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2{font-weight:500;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#toran{display:block;width:100%;height:96px;padding-top:env(safe-area-inset-top,0px)}
+header{text-align:center;margin-top:-6px}
+.shubh{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:18px;letter-spacing:.02em}
+.names{font-family:"Great Vibes",cursive;font-size:clamp(46px,11vw,76px);line-height:1.05;color:var(--gold2);margin:2px 0 4px}
+.names i{font-style:normal;color:var(--mari);font-size:.7em;padding:0 .12em}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--soft)}
+</style>
+<svg id="toran" viewBox="0 0 400 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header class="band">
+  <div class="shubh">शुभ विवाह</div>
+  <h1 class="names">Aditya <i>&amp;</i> Bhawna</h1>
+  <div class="sub">until midnight, Thursday 4 March 2027</div>
+</header>
+
+<style>
+.hero{display:grid;place-items:center;padding-top:18px}
+.ringbox{position:relative;width:min(88vw,400px);aspect-ratio:1}
+.ringbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#arc{transition:stroke-dashoffset 1s linear}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#days{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(84px,24vw,128px);line-height:.9;color:var(--ink)}
+.dl{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold2);margin-top:4px}
+.hms{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.hms div{display:grid;justify-items:center}
+.hms b{font:500 26px/1 Jost,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hms span{font-size:13px;color:var(--soft)}
+#beat{transform-origin:200px 200px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:.35;transform:scale(1)}15%{opacity:.7;transform:scale(1.015)}30%{opacity:.45}}
+.sleeps{text-align:center;font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--soft);margin:10px 0 0}
+.sleeps b{color:var(--mari);font-weight:600}
+</style>
+<section class="hero band">
+  <div class="ringbox" role="timer" aria-live="off">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient>
+        <radialGradient id="glow"><stop offset=".55" stop-color="#ff9a1f" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle id="beat" cx="200" cy="200" r="200" fill="url(#glow)"/>
+      <g id="petals"></g>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#e8b64c" stroke-opacity=".18" stroke-width="10"/>
+      <circle id="arc" cx="200" cy="200" r="150" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="942.5" stroke-dashoffset="942.5"/>
+      <circle cx="200" cy="200" r="134" fill="#1e040a" fill-opacity=".55" stroke="#e8b64c" stroke-opacity=".35" stroke-dasharray="2 6"/>
+      <g id="dot"><circle r="9" fill="#fbeee0"/><circle r="4" fill="#ff9a1f"/></g>
+    </svg>
+    <div class="mid">
+      <div id="days">—</div>
+      <div class="dl" id="dlabel">days to go</div>
+      <div class="hms">
+        <div><b id="h">--</b><span>hours</span></div>
+        <div><b id="m">--</b><span>minutes</span></div>
+        <div><b id="s">--</b><span>seconds</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="sleeps" id="sleeps">&nbsp;</p>
+</section>
+
+<style>
+.units{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0}
+.units button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(232,182,76,.45);background:transparent;color:var(--soft);font-size:15px;cursor:pointer}
+.units button[aria-pressed=true]{background:var(--gold);color:#2a0710;border-color:var(--gold)}
+#unitval{text-align:center;font-family:"Cormorant Garamond",serif;font-size:clamp(30px,7vw,40px);color:var(--gold2);margin:14px 0 0;font-variant-numeric:tabular-nums}
+#unitcap{text-align:center;color:var(--soft);font-size:15px;margin:0}
+</style>
+<section class="band wrap">
+  <div class="units" id="units" role="group" aria-label="Count in">
+    <button id="u-weeks" aria-pressed="true">Weeks</button>
+    <button id="u-hours" aria-pressed="false">Hours</button>
+    <button id="u-minutes" aria-pressed="false">Minutes</button>
+    <button id="u-beats" aria-pressed="false">Heartbeats</button>
+  </div>
+  <p id="unitval">&nbsp;</p>
+  <p id="unitcap">&nbsp;</p>
+</section>
+
+<style>
+.notes{margin-top:40px;text-align:center}
+.notes h2,.journey h2{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,7vw,40px);line-height:1.05;color:var(--ink)}
+.notes p.k{color:var(--soft);margin:6px 0 18px}
+#env{position:relative;width:min(100%,420px);margin:0 auto;aspect-ratio:1.55;border:0;padding:0;background:none;cursor:pointer;perspective:900px}
+#env .body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#f7e6cf,#ead0ad);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#ecd4b2,#dfbf94);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;border-radius:10px 10px 0 0}
+#env .seal{position:absolute;left:50%;top:58%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8344a,#7d0f22 70%);display:grid;place-items:center;font:28px/1 "Great Vibes",cursive;color:#f6d98a;box-shadow:0 3px 0 #5a0a18,0 6px 14px rgba(0,0,0,.35);transition:opacity .4s}
+#env .hint{position:absolute;left:0;right:0;bottom:12%;color:#7d4a2e;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px}
+#env.open .flap{transform:rotateX(180deg)}
+#env.open .seal,#env.open .hint{opacity:0}
+#letter{max-width:460px;margin:-40px auto 0;position:relative;background:#fdf4e7;color:#3a0a14;border-radius:8px;padding:28px 24px 22px;box-shadow:0 14px 30px rgba(0,0,0,.4);text-align:left;display:none}
+#letter.show{display:block;animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#letter .d{font-size:14px;color:#8a5a3b}
+#letter p.t{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.35;margin:8px 0 12px}
+#letter .sig{font-family:"Great Vibes",cursive;font-size:30px;color:#9a1830;text-align:right}
+</style>
+<section class="notes band wrap">
+  <h2>Today’s little note</h2>
+  <p class="k">A new one waits behind the seal every day.</p>
+  <button id="env" aria-label="Open today's note">
+    <span class="body"></span><span class="flap"></span>
+    <span class="seal">A</span><span class="hint">tap to open</span>
+  </button>
+  <div id="letter" aria-live="polite">
+    <div class="d" id="ldate"></div>
+    <p class="t" id="ltext"></p>
+    <div class="sig">— Aditya</div>
+  </div>
+</section>
+
+<style>
+.journey{margin:48px auto 0;padding-bottom:56px}
+.journey h2{text-align:center}
+.journey p.k{text-align:center;color:var(--soft);margin:6px 0 22px}
+.track{position:relative;height:8px;border-radius:4px;background:rgba(232,182,76,.18);margin:0 6px 26px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--mari))}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(232,182,76,.15)}
+li .b{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);justify-self:center}
+li.done .b{background:var(--gold)}
+li.next .b{background:var(--mari);border-color:var(--mari);box-shadow:0 0 0 5px rgba(255,154,31,.25)}
+li strong{display:block;font-weight:500}
+li small{color:var(--soft);font-size:14px}
+li em{font-style:normal;color:var(--gold2);font-size:15px;white-space:nowrap}
+li.done{opacity:.7}
+</style>
+<section class="journey band wrap">
+  <h2>Our road to the mandap</h2>
+  <p class="k" id="jk">From the day we said yes to the day we say forever.</p>
+  <div class="track"><i id="bar" style="width:0"></i></div>
+  <ol id="miles"></ol>
+</section>
+
+<style>
+#party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#party span{position:absolute;top:-30px;width:14px;height:10px;border-radius:50% 50% 50% 0;background:var(--mari);animation:fall linear forwards}
+#party span:nth-child(3n){background:#f6d98a}#party span:nth-child(4n){background:#c8344a}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<div id="party" aria-hidden="true"></div>
+
+<script>
+{
+const IST = 'Asia/Kolkata';
+const T = Date.UTC(2027,2,3,18,30);        // 00:00 IST, Thu 4 Mar 2027
+const E = Date.UTC(2026,11,5,11,30);       // engagement, 5 Dec 2026 5 PM IST
+const DAY = 864e5;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const fmt = n => n.toLocaleString('en-IN');
+const istDate = t => new Intl.DateTimeFormat('en-IN',{timeZone:IST,weekday:'long',day:'numeric',month:'long'}).format(t);
+const istKey = t => new Intl.DateTimeFormat('en-CA',{timeZone:IST}).format(t); // YYYY-MM-DD in IST
+
+/* marigold toran */
+{
+  const s = $('toran'); let h = '<path d="M0 10 Q200 34 400 10" stroke="#e8b64c" stroke-width="1.5" fill="none"/>';
+  for (let i = 0; i < 21; i++) {
+    const x = 10 + i * 19, y = 10 + 24 * (1 - ((x - 200) / 200) ** 2) * 0.5, len = 2 + (i % 3 === 1 ? 4 : i % 2 ? 2 : 3);
+    for (let k = 0; k < len; k++) {
+      const cy = y + 6 + k * 11, c = k % 2 ? '#ffb43d' : '#ff8a1f';
+      h += `<circle cx="${x}" cy="${cy}" r="5.6" fill="${c}"/><circle cx="${x}" cy="${cy}" r="2.4" fill="#d9661a"/>`;
+    }
+    if (i % 2 === 0) h += `<path d="M${x+6} ${y+2} q9 6 4 16 q-9 -6 -4 -16z" fill="#4f8a3a"/>`;
+  }
+  s.innerHTML = h;
+}
+
+/* ring petals */
+{
+  let h = '';
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * Math.PI * 2, x = 200 + Math.cos(a) * 172, y = 200 + Math.sin(a) * 172, r = a * 180 / Math.PI;
+    h += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="4" fill="${i%2?'#e8b64c':'#ff9a1f'}" opacity=".55" transform="rotate(${r.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }
+  $('petals').innerHTML = h;
+}
+
+/* daily notes */
+const notes = [
+  "Somewhere between our long phone calls and this countdown, you became my favourite part of every day.",
+  "One day closer to waking up and finding you right there. I like that thought more each morning.",
+  "If you're reading this, you're smiling a little. Keep that one for me.",
+  "I've started noticing small things — a song, a colour, a joke — and thinking 'Bhawna would like this'.",
+  "I like who I am when I'm talking to you. I think that's a good sign.",
+  "Count down the days with me, but don't wish them away. These are our 'almost' days — they're special too.",
+  "Thank you for being patient with me while we learn each other. I'm learning you happily.",
+  "Today's plan: think of you at least a hundred times. Currently ahead of schedule.",
+  "There's a version of us a year from now, laughing about how nervous we were. I can't wait to meet them.",
+  "Drink some water, eat properly, sleep on time. Your groom needs you healthy and glowing.",
+  "Every wedding chore is easier knowing what it leads to — you.",
+  "I don't need a perfect wedding. I need you there, under the mandap, rolling your eyes at me.",
+  "Whatever today was like, it's done. One less day between us.",
+  "I hope I make you feel as lucky as I feel today.",
+  "Seven pheras, seven promises. I'm already practising the one about always listening.",
+  "You + me + chai on a slow Sunday. That's the dream, honestly.",
+  "Tell me one thing you're excited about today. I'll tell you mine: you.",
+  "No filter needed: you're beautiful, and I'll keep saying it until you believe me.",
+  "When the days feel long, open this page and look how far we've already come.",
+  "I'm not great with words, so here's the simple version: I choose you. Every day."
+];
+const special = {
+  '2026-12-25':"Merry Christmas! My gift this year is a promise — many more holidays together.",
+  '2026-12-31':"Last day of 2026 — the year I found you. Not a bad year at all.",
+  '2027-01-01':"Happy New Year! This is the year we become 'us'.",
+  '2027-02-14':"Our first Valentine's as almost-husband and almost-wife. Next year, no 'almost'.",
+  '2027-03-01':"Three days. My heart is doing things it has never done before.",
+  '2027-03-02':"Two days. Breathe, smile, enjoy every ritual — I'll be thinking of you.",
+  '2027-03-03':"Tomorrow. When you read the next note, you'll be mine and I'll be yours."
+};
+const noteFor = t => {
+  const k = istKey(t);
+  if (special[k]) return special[k];
+  const n = Math.round((Date.parse(k) - Date.parse('2026-12-19')) / DAY);
+  return notes[((n % notes.length) + notes.length) % notes.length];
+};
+const showLetter = () => {
+  const now = Date.now();
+  $('ldate').textContent = istDate(now);
+  $('ltext').textContent = noteFor(now);
+  $('env').classList.add('open');
+  $('letter').classList.add('show');
+  try { localStorage.setItem('opened', istKey(now)); } catch (e) {}
+};
+$('env').addEventListener('click', showLetter);
+try { if (localStorage.getItem('opened') === istKey(Date.now())) { $('env').classList.add('open'); $('letter').classList.add('show'); $('ldate').textContent = istDate(Date.now()); $('ltext').textContent = noteFor(Date.now()); } } catch (e) {}
+
+/* milestones */
+const miles = [
+  ['We said yes', 'Engagement, Indirapuram', E],
+  ['A new year', 'Our year begins', Date.UTC(2026,11,31,18,30)],
+  ['One month to go', 'Final fittings and lists', T - 28 * DAY],
+  ["Valentine's Day", 'The last one before forever', Date.UTC(2027,1,13,18,30)],
+  ['One week to go', 'The final stretch', T - 7 * DAY],
+  ['Shubh vivah', 'Thursday, 4 March 2027', T]
+];
+const drawMiles = now => {
+  const nextIdx = miles.findIndex(m => m[2] > now);
+  $('miles').innerHTML = miles.map(([t, d, at], i) => {
+    const left = Math.ceil((at - now) / DAY);
+    const cls = at <= now ? 'done' : i === nextIdx ? 'next' : '';
+    const when = at <= now ? '✓' : left <= 1 ? 'tomorrow' : `in ${left} days`;
+    return `<li class="${cls}"><span class="b"></span><span><strong>${t}</strong><small>${d}</small></span><em>${when}</em></li>`;
+  }).join('');
+};
+
+/* units */
+let unit = 'weeks';
+const units = {
+  weeks: d => [`${Math.floor(d / (7 * DAY))} weeks, ${Math.floor(d % (7 * DAY) / DAY)} days`, 'until the wedding week'],
+  hours: d => [fmt(Math.floor(d / 36e5)), 'hours — one each to miss you'],
+  minutes: d => [fmt(Math.floor(d / 6e4)), 'minutes until the pheras begin'],
+  beats: d => [fmt(Math.floor(d / 1000 * 72 / 60)), 'heartbeats of mine, at a calm 72 a minute (it won’t stay calm)']
+};
+document.querySelectorAll('#units button').forEach(b => b.addEventListener('click', () => {
+  unit = b.id.slice(2);
+  document.querySelectorAll('#units button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  tick();
+}));
+
+/* celebration */
+let partied = false;
+const party = () => {
+  if (partied || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  partied = true;
+  let h = '';
+  for (let i = 0; i < 60; i++) h += `<span style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(4+Math.random()*4).toFixed(1)}s;animation-delay:${(Math.random()*3).toFixed(1)}s"></span>`;
+  $('party').innerHTML = h;
+};
+
+const C = 942.5;
+const tick = () => {
+  const now = Date.now(), d = Math.max(0, T - now);
+  const p = Math.min(1, Math.max(0, (now - E) / (T - E)));
+  $('arc').setAttribute('stroke-dashoffset', (C * (1 - p)).toFixed(1));
+  const a = p * Math.PI * 2 - Math.PI / 2;
+  $('dot').setAttribute('transform', `translate(${(200 + 150 * Math.cos(a)).toFixed(1)} ${(200 + 150 * Math.sin(a)).toFixed(1)})`);
+  drawMiles(now);
+  $('bar').style.width = (p * 100).toFixed(2) + '%';
+  if (d === 0) {
+    $('days').textContent = '♥';
+    $('dlabel').textContent = 'today we become us';
+    ['h','m','s'].forEach(k => $(k).textContent = '00');
+    $('sleeps').innerHTML = 'Mr &amp; Mrs, from this moment on.';
+    $('unitval').textContent = 'Forever';
+    $('unitcap').textContent = 'and counting';
+    party();
+    return;
+  }
+  const days = Math.floor(d / DAY);
+  $('days').textContent = days;
+  $('dlabel').textContent = days === 1 ? 'day to go' : 'days to go';
+  $('h').textContent = pad(Math.floor(d % DAY / 36e5));
+  $('m').textContent = pad(Math.floor(d % 36e5 / 6e4));
+  $('s').textContent = pad(Math.floor(d % 6e4 / 1000));
+  const sleeps = Math.ceil(d / DAY);
+  $('sleeps').innerHTML = sleeps === 1 ? 'One last sleep. <b>Tomorrow, forever.</b>' : `Only <b>${sleeps} sleeps</b> until I see you as my bride.`;
+  const [v, c] = units[unit](d);
+  $('unitval').textContent = v;
+  $('unitcap').textContent = c;
+  $('jk').textContent = `${Math.round(p * 100)}% of the way from our engagement to our wedding.`;
+};
+tick();
+setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
